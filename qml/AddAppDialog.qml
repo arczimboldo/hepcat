@@ -56,6 +56,9 @@ Kirigami.Dialog {
             id: nameField
             placeholderText: "Search apps heard before, or type a name"
             Layout.fillWidth: true
+            // By default a short pause in typing counts as Enter, which
+            // would add an app named after the first letter.
+            autoAccept: false
             onAccepted: {
                 if (dialog.matches.length === 1)
                     dialog.add(dialog.matches[0].key)
