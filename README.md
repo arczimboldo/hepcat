@@ -122,6 +122,9 @@ being applied (for example when headphones reconnect). Use "Start at Login" in
 the tray menu to launch it hidden at login; "Quit" stops it. Starting Hepcat
 again while it runs just shows the window.
 
+**About Hepcat**, in the toolbar's ⋮ menu and the tray menu, shows the version
+and which package it is: Flatpak, Arch package, or built from source.
+
 Routing is saved as rules keyed by app name or device name in
 `~/.config/hepcat/config.toml`. Rules are reapplied whenever an app
 restarts or a device comes back, so nothing has to be rewired by hand.

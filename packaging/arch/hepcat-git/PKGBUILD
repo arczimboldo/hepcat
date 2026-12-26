@@ -52,6 +52,8 @@ build() {
   export CARGO_TARGET_DIR=target
   # Keep the build directory out of the binary (C++ assertions embed file names).
   export CXXFLAGS+=" -ffile-prefix-map=$srcdir=/usr/src/debug"
+  # Shown in the About dialog.
+  export HEPCAT_PACKAGE="Arch package (git)" HEPCAT_VERSION="$pkgver"
   cargo build --frozen --release
 }
 
@@ -59,6 +61,7 @@ check() {
   cd "$pkgname"
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
+  export HEPCAT_PACKAGE="Arch package (git)" HEPCAT_VERSION="$pkgver"
   cargo test --frozen --release
 }
 

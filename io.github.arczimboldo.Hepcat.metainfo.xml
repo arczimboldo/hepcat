@@ -58,6 +58,11 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.2.0" date="2026-12-26">
+      <description>
+        <p>Global shortcuts to mute, push to talk, change volume, route and switch effects from anywhere. The layout can be changed: one row or wrapped, fader strips or compact tiles, with sections and strips hidden or moved. Apps can be kept in the mixer while silent, buses can be renamed, noise suppression has a strength, and an About dialog shows the version and package type.</p>
+      </description>
+    </release>
     <release version="0.1.1" date="2026-10-15">
       <description>
         <p>Echo cancellation for apps and buses, for an app that carries a microphone such as a phone mirrored with scrcpy. The default output and input are no longer forgotten when a stream closes.</p>

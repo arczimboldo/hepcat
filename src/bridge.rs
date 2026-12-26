@@ -37,6 +37,14 @@ pub mod qobject {
         #[qproperty(QString, levels_json, cxx_name = "levelsJson")]
         type Mixer = super::MixerRust;
 
+        // For the About dialog.
+        #[qinvokable]
+        fn version(self: &Mixer) -> QString;
+
+        #[qinvokable]
+        #[cxx_name = "packageType"]
+        fn package_type(self: &Mixer) -> QString;
+
         #[qinvokable]
         #[cxx_name = "setVolume"]
         fn set_volume(self: &Mixer, ids: &QString, volume: f64);
@@ -232,6 +240,16 @@ impl qobject::Mixer {
 }
 
 impl qobject::Mixer {
+    /// Packages of unreleased code set HEPCAT_VERSION at build time.
+    fn version(&self) -> QString {
+        QString::from(option_env!("HEPCAT_VERSION").unwrap_or(env!("CARGO_PKG_VERSION")))
+    }
+
+    /// How this copy was packaged; packages set HEPCAT_PACKAGE at build time.
+    fn package_type(&self) -> QString {
+        QString::from(option_env!("HEPCAT_PACKAGE").unwrap_or("Built from source"))
+    }
+
     fn rename_bus(&self, name: &QString, label: &QString) {
         self.send(Command::RenameBus { name: name.to_string(), label: label.to_string() });
     }

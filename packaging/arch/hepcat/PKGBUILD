@@ -9,6 +9,8 @@ url='https://github.com/arczimboldo/hepcat'
 license=('MIT')
 depends=(
   'glibc'
+  'kdeclarative'
+  'kglobalaccel'
   'kirigami'
   'libgcc'
   'libpipewire'
@@ -41,6 +43,8 @@ build() {
   export CARGO_TARGET_DIR=target
   # Keep the build directory out of the binary (C++ assertions embed file names).
   export CXXFLAGS+=" -ffile-prefix-map=$srcdir=/usr/src/debug"
+  # Shown in the About dialog.
+  export HEPCAT_PACKAGE="Arch package"
   cargo build --frozen --release
 }
 
@@ -48,6 +52,7 @@ check() {
   cd "$pkgname-$pkgver"
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
+  export HEPCAT_PACKAGE="Arch package"
   cargo test --frozen --release
 }
 

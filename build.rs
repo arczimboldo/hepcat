@@ -8,6 +8,7 @@ fn main() {
         "qml/Section.qml",
         "qml/Fader.qml",
         "qml/EffectsDialog.qml",
+        "qml/AboutDialog.qml",
         "qml/AddTile.qml",
         "qml/AddAppDialog.qml",
         "qml/Shortcuts.qml",

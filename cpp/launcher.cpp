@@ -284,6 +284,11 @@ std::int32_t runApp(bool startHidden)
         });
 
         menu.addSeparator();
+        QAction *about = menu.addAction(QIcon::fromTheme(QStringLiteral("help-about")), QStringLiteral("About Hepcat"));
+        QObject::connect(about, &QAction::triggered, window, [window] {
+            raise(window);
+            QMetaObject::invokeMethod(window, "showAbout");
+        });
         QAction *quit = menu.addAction(QIcon::fromTheme(QStringLiteral("application-exit")), QStringLiteral("Quit"));
         QObject::connect(quit, &QAction::triggered, &app, &QCoreApplication::quit);
 

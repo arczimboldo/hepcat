@@ -31,6 +31,8 @@ build-options:
     CARGO_HOME: /run/build/hepcat/cargo
     # bindgen (for the PipeWire bindings) needs libclang.
     LIBCLANG_PATH: /usr/lib/sdk/llvm21/lib
+    # Shown in the About dialog.
+    HEPCAT_PACKAGE: Flatpak
 modules:
   - name: hepcat
     buildsystem: simple

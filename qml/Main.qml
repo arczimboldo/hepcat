@@ -40,6 +40,10 @@ Kirigami.ApplicationWindow {
     function onShortcutKeysChanged(id, keys) {
         shortcuts.keysChanged(id, keys)
     }
+    // Called by the tray menu.
+    function showAbout() {
+        aboutDialog.open()
+    }
     function toggleWindow() {
         if (visible && active) {
             hide()
@@ -341,6 +345,11 @@ Kirigami.ApplicationWindow {
         knownApps: root.lastState ? (root.lastState.knownApps || []) : []
     }
 
+    AboutDialog {
+        id: aboutDialog
+        mixer: backend
+    }
+
     ShortcutsDialog {
         id: shortcutsDialog
         shortcuts: shortcuts
@@ -501,6 +510,12 @@ Kirigami.ApplicationWindow {
                     tooltip: "Show everything again, in the original order and layout"
                     onTriggered: root.resetLayout()
                 }
+            },
+            Kirigami.Action {
+                text: "About Hepcat"
+                icon.name: "help-about"
+                displayHint: Kirigami.DisplayHint.AlwaysHide
+                onTriggered: root.showAbout()
             }
         ]
 
